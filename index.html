@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuizNova - Test your knowledge with an interactive quiz.">
+    <meta name="theme-color" content="#0b1020">
+    <title>QuizNova | Interactive Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="app-container">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen welcome-screen" aria-labelledby="welcome-title">
+            <div class="app-logo" aria-hidden="true">Q</div>
+            <p class="eyebrow">CHALLENGE YOURSELF</p>
+            <h1 id="welcome-title">Welcome to <span>QuizNova</span></h1>
+            <p class="description">
+                Test your knowledge, challenge your mind,
+                and discover how much you really know.
+            </p>
+
+            <div class="quiz-info" aria-label="Quiz details">
+                <div class="info-item"><span class="info-icon" aria-hidden="true">🧠</span><span>Knowledge</span></div>
+                <div class="info-item"><span class="info-icon" aria-hidden="true">🎯</span><span>10 Questions</span></div>
+                <div class="info-item"><span class="info-icon" aria-hidden="true">🏆</span><span>Earn Your Score</span></div>
+            </div>
+
+            <button id="start-btn" class="primary-btn" type="button">
+                Start Quiz <span aria-hidden="true">→</span>
+            </button>
+            <p class="footer-note">Ready to put your brain to the test?</p>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen quiz-screen" aria-labelledby="question-text" hidden>
+            <header class="quiz-header">
+                <div class="app-brand">
+                    <span class="brand-icon" aria-hidden="true">Q</span>
+                    <span>QuizNova</span>
+                </div>
+
+                <div class="quiz-header-right">
+                    <p id="question-counter" aria-live="polite">Question 1 of 10</p>
+                    <div class="quiz-header-controls">
+                        <button
+                            id="sound-toggle"
+                            class="sound-toggle"
+                            type="button"
+                            aria-label="Mute sound effects"
+                            aria-pressed="true"
+                            title="Mute sound effects"
+                        ><span id="sound-icon" aria-hidden="true">🔊</span></button>
+
+                        <div id="timer" class="timer" role="timer" aria-label="Time remaining">
+                            <span aria-hidden="true">◷</span>
+                            <span id="timer-value">15</span>
+                            <span class="timer-unit">SEC</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span>YOUR PROGRESS</span>
+                    <span id="progress-percent">10%</span>
+                </div>
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Quiz progress"
+                    aria-valuemin="0"
+                    aria-valuemax="10"
+                    aria-valuenow="1"
+                    id="progress-track"
+                >
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="question-content">
+                <p class="eyebrow">THINK CAREFULLY</p>
+                <h2 id="question-text">Your question will appear here.</h2>
+                <div id="answer-options" class="answer-options" aria-label="Answer options">
+                    <!-- JavaScript adds answer options here. -->
+                </div>
+                <div id="answer-feedback" class="answer-feedback" aria-live="polite" hidden>
+                    <p id="feedback-title"></p>
+                    <p id="feedback-text"></p>
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <p id="selection-hint" aria-live="polite">Select one answer to continue.</p>
+                <button id="next-btn" class="primary-btn" type="button" disabled>
+                    Next Question <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="screen result-screen" aria-labelledby="result-heading" hidden>
+            <div class="result-icon" aria-hidden="true">🏆</div>
+            <p class="eyebrow">QUIZ COMPLETED</p>
+            <h2 id="result-heading">Amazing effort!</h2>
+            <p class="description" id="result-message">You have completed the quiz.</p>
+
+            <div class="score-card" aria-label="Your final quiz score">
+                <p>YOUR FINAL SCORE</p>
+                <div class="score-display">
+                    <span id="final-score">0</span>
+                    <span class="score-divider" aria-hidden="true">/</span>
+                    <span id="total-score">10</span>
+                </div>
+                <p id="score-percentage">0% accuracy</p>
+            </div>
+                        <div class="answer-review-section">
+                <h3 class="review-heading">Review Your Answers</h3>
+                <p class="review-description">
+                    Learn from your mistakes and keep improving.
+                </p>
+                <div id="answer-review" class="answer-review"></div>
+            </div>
+
+            <button id="restart-btn" class="primary-btn" type="button">
+                <span aria-hidden="true">↻</span> Play Again
+            </button>
+            <p class="footer-note">Every question is a chance to learn.</p>
+        </section>
+    </main>
+</body>
+</html>
